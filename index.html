@@ -94,33 +94,28 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
 </main>
 <script>
 {
-  // Notifications go to the ntfy app, topic below (subscribe to it in the app)
-  const TOPIC = "aya-7280a693cf59e10c";
-  const BASE = 'https://ntfy.sh/' + TOPIC;
+  // Messages go to a Google Apps Script (Your Shorts account) that emails Ahmed
+  const HOOK = "https://script.google.com/macros/s/AKfycbwGhAwKjYsXUwZgQkDUxxtvxFr4-Y3n3VpYoqiHqef_nX9HX7YZTdB7BK1LLhySaL8I/exec";
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Backup routes that need no CORS: a form posted into a hidden frame, and a GET beacon
-  const viaForm = (title, body) => {
+  // Backup route that needs no fetch at all: a normal form posted into a hidden frame
+  const viaForm = (title, message) => {
     const name = 'sink' + Date.now();
     const fr = document.createElement('iframe');
     fr.name = name; fr.style.display = 'none'; document.body.appendChild(fr);
     const f = document.createElement('form');
-    f.method = 'POST'; f.enctype = 'text/plain'; f.target = name;
-    f.action = BASE + '?title=' + encodeURIComponent(title) + '&tags=heart';
-    const i = document.createElement('input');
-    const cut = body.indexOf(':') + 1 || body.length;
-    i.type = 'hidden'; i.name = body.slice(0, cut); i.value = body.slice(cut);
-    f.appendChild(i); document.body.appendChild(f); f.submit();
-    setTimeout(() => { f.remove(); fr.remove(); }, 15000);
+    f.method = 'POST'; f.action = HOOK; f.target = name;
+    for (const [k, v] of Object.entries({title, message})) {
+      const i = document.createElement('input');
+      i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i);
+    }
+    document.body.appendChild(f); f.submit();
+    setTimeout(() => { f.remove(); fr.remove(); }, 20000);
   };
-  const viaBeacon = (title, body) => {
-    new Image().src = BASE + '/publish?title=' + encodeURIComponent(title) + '&tags=heart&message=' + encodeURIComponent(body) + '&t=' + Date.now();
-  };
-  const notify = (title, body) =>
-    fetch(BASE + '?title=' + encodeURIComponent(title) + '&tags=heart', {method: 'POST', body})
-      .then(r => { if (!r.ok) throw 0; })
-      .catch(() => { viaForm(title, body); viaBeacon(title, body); });
+  const notify = (title, message) =>
+    fetch(HOOK, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({title, message})})
+      .catch(() => viaForm(title, message));
 
   const hearts = $('hearts');
   if (!reduce) hearts.innerHTML = Array.from({length: 18}, () => {
