@@ -31,7 +31,17 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .yes{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;box-shadow:0 10px 24px -8px rgba(224,35,78,.7)}
 .yes:hover{filter:brightness(1.08)}
 .no{background:#fff;color:var(--deep);border:2px solid #f3b6c5;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1),transform .35s,opacity .35s}
-.no.free{position:fixed;z-index:5}
+.no.free{position:fixed;z-index:5;margin:0}
+.ph{display:inline-block}
+.steps{display:flex;gap:8px;justify-content:center;margin:0 0 6px;color:#f3b6c5;font-size:18px}
+.steps .on{color:var(--rose)}
+.letter{min-height:120px;white-space:pre-line;font-size:18px;margin:4px 0 10px}
+.letter::after{content:'|';animation:blink 1s steps(1) infinite;color:var(--rose)}
+.letter.done::after{content:''}
+@keyframes blink{50%{opacity:0}}
+.date{font:400 30px "Great Vibes",cursive;color:var(--rose);margin:6px 0 0}
+.rain{position:fixed;top:-40px;pointer-events:none;color:var(--rose);animation:fall linear forwards;z-index:8}
+@keyframes fall{to{transform:translateY(110vh) rotate(160deg)}}
 .tease{min-height:26px;margin:14px 0 0;color:var(--rose);font-weight:600}
 label{display:block;font-weight:600;margin:0 0 10px}
 input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacing:.04em;padding:14px 16px;border-radius:16px;border:2px solid #f3b6c5;background:light-dark(#fff,#3a0c1a);color:var(--ink);margin-bottom:16px}
@@ -47,6 +57,7 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
 <main>
   <section class="view on" id="v1">
     <svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c85"/><stop offset="1" stop-color="#b3093a"/></linearGradient></defs><path fill="url(#g)" d="M50 88S4 60 4 28C4 13 15 3 28 3c9 0 17 5 22 13C55 8 63 3 72 3c13 0 24 10 24 25 0 32-46 60-46 60z"/><path fill="#fff" opacity=".35" d="M22 14c-7 2-11 8-11 15 0 3 3 3 4 0 1-5 4-9 9-11 3-1 2-5-2-4z"/></svg>
+    <div class="steps" aria-hidden="true"><span class="on">&#10084;</span><span>&#10084;</span><span>&#10084;</span></div>
     <p class="to">For Aya</p>
     <h1>Do you love me?</h1>
     <div class="row"><button class="yes" id="y1">Yes</button><button class="no" id="n1">No</button></div>
@@ -55,6 +66,7 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
 
   <section class="view" id="v2">
     <svg class="heart" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="62" r="32" fill="none" stroke="#f2b84b" stroke-width="9"/><path fill="#ff5c85" d="M60 34 44 16l8-12h16l8 12z"/><path fill="#fff" opacity=".6" d="M52 6h6l-6 9z"/><path fill="#e0234e" d="M98 22s-12-7-12-15c0-4 3-6 6-6 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 2 6 6 0 8-12 15-12 15z"/></svg>
+    <div class="steps" aria-hidden="true"><span class="on">&#10084;</span><span class="on">&#10084;</span><span>&#10084;</span></div>
     <p class="to">Aya, one more question</p>
     <h1>Will you marry me?</h1>
     <div class="row"><button class="yes" id="y2">Yes</button><button class="no" id="n2">No</button></div>
@@ -63,6 +75,7 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
 
   <section class="view" id="v3">
     <svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><path fill="url(#g)" d="M50 88S4 60 4 28C4 13 15 3 28 3c9 0 17 5 22 13C55 8 63 3 72 3c13 0 24 10 24 25 0 32-46 60-46 60z"/></svg>
+    <div class="steps" aria-hidden="true"><span class="on">&#10084;</span><span class="on">&#10084;</span><span class="on">&#10084;</span></div>
     <h1>You said yes!</h1>
     <form id="f" novalidate>
       <label for="phone">Now I need to talk to your father. What's his phone number?</label>
@@ -73,27 +86,41 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
   </section>
 
   <section class="view" id="v4">
-    <svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><path fill="url(#g)" d="M50 88S4 60 4 28C4 13 15 3 28 3c9 0 17 5 22 13C55 8 63 3 72 3c13 0 24 10 24 25 0 32-46 60-46 60z"/></svg>
+    <svg class="heart" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="62" r="32" fill="none" stroke="#f2b84b" stroke-width="9"/><path fill="#ff5c85" d="M60 34 44 16l8-12h16l8 12z"/><path fill="#fff" opacity=".6" d="M52 6h6l-6 9z"/></svg>
     <h1>Forever starts now</h1>
-    <p>I love you, Aya. I'll call your father very soon.</p>
+    <p class="letter" id="letter"></p>
+    <p class="date" id="date"></p>
   </section>
 </main>
 <script>
 {
   // Notifications go to the ntfy app, topic below (subscribe to it in the app)
   const TOPIC = "aya-7280a693cf59e10c";
+  const BASE = 'https://ntfy.sh/' + TOPIC;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Simple POST (no custom headers) so no CORS preflight is needed; falls back to no-cors
-  const send = (title, body) => {
-    const u = 'https://ntfy.sh/' + TOPIC + '?title=' + encodeURIComponent(title) + '&tags=heart';
-    return fetch(u, {method: 'POST', body})
-      .then(r => { if (!r.ok) throw 0; })
-      .catch(() => fetch(u, {method: 'POST', body, mode: 'no-cors'}));
+  // Backup routes that need no CORS: a form posted into a hidden frame, and a GET beacon
+  const viaForm = (title, body) => {
+    const name = 'sink' + Date.now();
+    const fr = document.createElement('iframe');
+    fr.name = name; fr.style.display = 'none'; document.body.appendChild(fr);
+    const f = document.createElement('form');
+    f.method = 'POST'; f.enctype = 'text/plain'; f.target = name;
+    f.action = BASE + '?title=' + encodeURIComponent(title) + '&tags=heart';
+    const i = document.createElement('input');
+    const cut = body.indexOf(':') + 1 || body.length;
+    i.type = 'hidden'; i.name = body.slice(0, cut); i.value = body.slice(cut);
+    f.appendChild(i); document.body.appendChild(f); f.submit();
+    setTimeout(() => { f.remove(); fr.remove(); }, 15000);
   };
-  const notify = (title, body, retries = 3) =>
-    send(title, body).catch(e => { if (retries > 0) return new Promise(r => setTimeout(r, 1500)).then(() => notify(title, body, retries - 1)); throw e; });
+  const viaBeacon = (title, body) => {
+    new Image().src = BASE + '/publish?title=' + encodeURIComponent(title) + '&tags=heart&message=' + encodeURIComponent(body) + '&t=' + Date.now();
+  };
+  const notify = (title, body) =>
+    fetch(BASE + '?title=' + encodeURIComponent(title) + '&tags=heart', {method: 'POST', body})
+      .then(r => { if (!r.ok) throw 0; })
+      .catch(() => { viaForm(title, body); viaBeacon(title, body); });
 
   const hearts = $('hearts');
   if (!reduce) hearts.innerHTML = Array.from({length: 18}, () => {
@@ -104,6 +131,7 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
   const show = n => {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v' + n));
     document.querySelectorAll('.no').forEach(b => { b.classList.remove('free'); b.style.cssText = ''; });
+    document.querySelectorAll('.ph').forEach(p => p.remove());
     scrollTo(0, 0);
   };
 
@@ -121,9 +149,25 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
     }
   };
 
+  const rain = () => {
+    if (reduce) return;
+    let n = 0;
+    const t = setInterval(() => {
+      const h = document.createElement('span');
+      h.className = 'rain'; h.textContent = '\u2764';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = 14 + Math.random() * 22 + 'px';
+      h.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6500);
+      if (++n > 120) clearInterval(t);
+    }, 120);
+  };
+
   const lines = ["Are you sure?", "Think again", "That button seems shy", "Wrong answer, try the other one", "It keeps running away from you", "Only one answer works here", "Come on, press Yes"];
 
-  // No never leaves the page: it dodges and shrinks, and only Yes moves her on
+  // No never leaves the page: it dodges and shrinks, and only Yes moves her on.
+  // A placeholder keeps Yes in place, so a tap aimed at No can never land on Yes.
   const runaway = (noId, yesId, teaseId) => {
     const no = $(noId), yes = $(yesId), tease = $(teaseId);
     let tries = 0;
@@ -132,6 +176,9 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
       tries++;
       const r = no.getBoundingClientRect();
       if (!no.classList.contains('free')) {
+        const ph = document.createElement('span');
+        ph.className = 'ph'; ph.style.width = r.width + 'px'; ph.style.height = r.height + 'px';
+        no.before(ph);
         no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
         no.classList.add('free'); no.offsetWidth;
       }
@@ -142,27 +189,42 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
       do {
         x = pad + Math.random() * Math.max(1, innerWidth - w - pad * 2);
         y = pad + Math.random() * Math.max(1, innerHeight - h - pad * 2);
-      } while (guard++ < 40 && x < yr.right + 20 && x + w > yr.left - 20 && y < yr.bottom + 20 && y + h > yr.top - 20);
+      } while (guard++ < 40 && x < yr.right + 30 && x + w > yr.left - 30 && y < yr.bottom + 30 && y + h > yr.top - 30);
       no.style.left = x + 'px'; no.style.top = y + 'px';
       no.style.transform = `scale(${scale}) rotate(${(Math.random() - .5) * 24}deg)`;
       yes.style.transform = `scale(${Math.min(1.6, 1 + tries * 0.08)})`;
       tease.textContent = lines[(tries - 1) % lines.length];
     };
+    // touchstart with preventDefault stops the phone from firing a click afterwards
+    no.addEventListener('touchstart', flee, {passive: false});
     no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') flee(e); });
-    no.addEventListener('pointerdown', flee);
+    no.addEventListener('mousedown', flee);
     no.addEventListener('click', flee);
     no.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') flee(e); });
   };
   runaway('n1', 'y1', 't1');
   runaway('n2', 'y2', 't2');
 
-  $('y1').addEventListener('click', e => { notify('Aya said she loves you', 'She pressed Yes on "Do you love me?"').catch(() => {}); burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); setTimeout(() => show(2), 500); });
-  $('y2').addEventListener('click', e => { notify('Aya said YES to marrying you!', 'She pressed Yes on "Will you marry me?"').catch(() => {}); burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); setTimeout(() => show(3), 700); });
+  $('y1').addEventListener('click', e => { notify('Aya said she loves you', 'She pressed Yes on: Do you love me?'); burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); setTimeout(() => show(2), 500); });
+  $('y2').addEventListener('click', e => { notify('Aya said YES to marrying you!', 'She pressed Yes on: Will you marry me?'); burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2); setTimeout(() => show(3), 700); });
 
-  let busy = false;
+  const letter = "Aya,\nFrom the first day, my heart chose you.\nThank you for saying yes.\nI promise to love you, protect you and make you smile every single day.\nForever yours, Ahmed";
+  const typeLetter = () => {
+    const el = $('letter');
+    const d = new Date();
+    $('date').textContent = 'Our story starts ' + d.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+    if (reduce) { el.textContent = letter; el.classList.add('done'); return; }
+    let i = 0;
+    const t = setInterval(() => {
+      el.textContent = letter.slice(0, ++i);
+      if (i >= letter.length) { clearInterval(t); el.classList.add('done'); }
+    }, 45);
+  };
+
+  let sent = false;
   $('f').addEventListener('submit', e => {
     e.preventDefault();
-    if (busy) return;
+    if (sent) return;
     const v = $('phone').value.trim();
     const digits = v.replace(/\D/g, '');
     if (digits.length < 8 || digits.length > 15 || /[^\d+\s\-()]/.test(v)) {
@@ -170,11 +232,10 @@ input{width:100%;font:600 20px Nunito,sans-serif;text-align:center;letter-spacin
       return;
     }
     $('err').textContent = '';
-    busy = true; $('sub').disabled = true; $('sub').textContent = 'Sending…';
-    notify("Her father's number", "Aya's father's phone number: " + v)
-      .then(() => { burst(innerWidth / 2, innerHeight / 2); show(4); })
-      .catch(() => { $('err').textContent = "Something went wrong with the connection, please press Submit again"; })
-      .finally(() => { busy = false; $('sub').disabled = false; $('sub').textContent = 'Submit'; });
+    sent = true; $('sub').disabled = true; $('sub').textContent = 'Sending\u2026';
+    notify("Her father's number", "Aya's father's phone number: " + v).finally(() => {
+      burst(innerWidth / 2, innerHeight / 2); show(4); rain(); typeLetter();
+    });
   });
 }
 </script>
